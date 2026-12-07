@@ -104,3 +104,16 @@ or recovery point was found, the current review has no verified rollback.
 
 No deployment, cloud mutation, credential access/rotation, DNS change, package
 deletion, repository archive, or history rewrite was performed by this audit.
+
+## Disposition decision (2026-12-07, issue #2)
+
+**Runtime retired; source retained.** Restoring is not possible from what exists:
+on 2026-12-07 the public route returned 502 at `/` and `/streams`, no `springfield`
+ECR repository or `/services/springfield` log group exists, and no authorized
+target, database or RTMP/HLS runtime could be identified. Nothing was deleted.
+
+Restore gate: `SPRINGFIELD_RESTORE` (default **off**). It stays off until a new,
+separately authorized ticket supplies a target, dependencies, credential owner,
+authenticated behavior, backup/recovery and rollback as listed above. No deploy
+path exists in this repository. DNS and the historical host were left untouched;
+retiring the public route is a separate infrastructure change.
